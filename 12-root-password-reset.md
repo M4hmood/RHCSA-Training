@@ -11,3 +11,11 @@
 
 You can also follow the steps in [this video](https://www.youtube.com/watch?v=lmOTDfwi4H0).
 Try also this method [make sure to know both of them before passing the exam](https://www.youtube.com/watch?v=y7Qy9MiIzAc)
+
+# Method 2:
+- Add `rd.break`  at the end of the kernel line (after the word `quiet`) to open a shell prompt, cntrl+x.
+- Remount the sysroot filesystem in read-write mode: `mount -o remount,rw /sysroot`
+- Enter the system root: `chroot /sysroot`
+- Change the root passwrd with: `passwd root`
+- Create the SELinux relabeling file `touch /.autorelabel`
+- Exit twice to reboot: `exit`
